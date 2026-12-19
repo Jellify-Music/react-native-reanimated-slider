@@ -13,6 +13,9 @@ export const useSliderTapGesture = ({
     runOnJS: true,
     testID: testID && `${testID}-tap`,
     hitSlop: mainAxisHitSlop,
+    // A tap held past the default 500 ms maxDuration fails after onBegin has already
+    // moved the thumb, so the value shown was never reported
+    maxDuration: 600_000,
     onBegin: (event) => {
       if (gestureActiveRef) {
         gestureActiveRef.current = true;
